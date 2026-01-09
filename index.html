@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>DSP Scratch Removal</title>
+
+    <link rel="icon" type="image/x-icon" href="assets/img/logo.png" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+    <main class="app">
+
+        <header class="app-header">
+            <h1>DSP Scratch Removal</h1>
+            <p>
+                Upload an image, then click <b>Activate</b>.
+                The algorithm detects the dominant color and turns minority colors to white.
+            </p>
+        </header>
+
+        <section class="toolbar">
+            <div class="upload-group">
+                <label for="upload" class="upload-label">Upload Image</label>
+
+                <div class="file-input">
+                    <input type="file" id="upload" accept="image/*" />
+                    <span class="file-text" id="fileText">No file selected</span>
+                </div>
+            </div>
+
+            <div class="hint">
+                Tip: Use images with a clear dominant background color.
+            </div>
+
+            <!-- ✅ STATUS DISPLAY (used by JS) -->
+            <div class="status" id="status">
+                No image loaded.
+            </div>
+        </section>
+
+        <section class="panels">
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">Original</span>
+                    <span class="panel-sub">Input</span>
+                </div>
+                <div class="panel-body">
+                    <canvas id="original" width="360" height="300"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title">Processed</span>
+                    <span class="panel-sub">Output</span>
+                </div>
+                <div class="panel-body">
+                    <canvas id="processed" width="360" height="300"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="actions">
+            <button id="btnActivate" type="button">
+                Activate
+            </button>
+
+            <!-- ✅ LOGIC TOGGLE BUTTON -->
+            <button id="btnToggleLogic" type="button" class="btn-secondary">
+                Logic: Original
+            </button>
+
+            <button id="btnDelete" type="button" class="btn-danger">
+                Delete
+            </button>
+        </section>
+
+        <footer class="footnote">
+            DSP-safe: HTML Canvas + getImageData / putImageData + manual loops only.
+        </footer>
+
+    </main>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
